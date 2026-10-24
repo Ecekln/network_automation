@@ -1,0 +1,25 @@
+{% if apply_hostname == "TRUE" and new_hostname %}
+hostname {{ new_hostname }}
+{% endif %}
+{% if vlan_id %}
+vlan {{ vlan_id }}
+{% if vlan_name %}
+ name {{ vlan_name }}
+{% endif %}
+{% endif %}
+
+{% if ssh_enable == "TRUE" %}
+{% if domain_name %}
+ip domain-name {{ domain_name }}
+{% endif %}
+ip ssh version 2
+{% endif %}
+
+{% if snmp_enable == "TRUE" and snmp_community %}
+snmp-server community {{ snmp_community }} RO
+{% endif %}
+
+{% if syslog_enable == "TRUE" and syslog_server %}
+logging host {{ syslog_server }}
+logging trap informational
+{% endif %}

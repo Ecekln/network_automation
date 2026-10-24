@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+
+{% block title %}
+Settings
+{% endblock %}
+
+{% block page_title %}
+Settings
+{% endblock %}
+
+{% block page_subtitle %}
+System configuration and preferences
+{% endblock %}
+
+
+{% block content %}
+
+<!-- SETTINGS NAVIGATION -->
+
+<nav class="device-tabs">
+
+    <button class="device-tab active" data-tab="monitoring" type="button">
+        Monitoring
+    </button>
+
+    <button class="device-tab" data-tab="devices" type="button">
+        Devices
+    </button>
+
+    <button class="device-tab" data-tab="alerts" type="button">
+        Alerts
+    </button>
+
+    <button class="device-tab" data-tab="automation" type="button">
+        Automation
+    </button>
+
+</nav>
+
+
+<!-- MONITORING SETTINGS -->
+
+<section id="tab-monitoring" class="device-tab-content active">
+
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Monitoring Settings</h2>
+
+                <p>
+                    Configure monitoring behaviour
+                    and polling settings
+                </p>
+            </div>
+        </div>
+
+        <p class="settings-placeholder">
+            Monitoring settings will be configured here.
+        </p>
+
+    </section>
+
+</section>
+
+
+<!-- DEVICE SETTINGS -->
+
+<section id="tab-devices" class="device-tab-content">
+
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Device Settings</h2>
+
+                <p>
+                    Configure device-specific settings
+                </p>
+            </div>
+        </div>
+
+        <p class="settings-placeholder">
+            Device settings will be configured here.
+        </p>
+
+    </section>
+
+</section>
+
+
+<!-- ALERT SETTINGS -->
+
+<section id="tab-alerts" class="device-tab-content">
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Alert Policy</h2>
+                <p>
+                    Configure global monitoring thresholds
+                </p>
+            </div>
+        </div>
+
+        <div class="alert-policy-grid">
+
+            <label>
+                <span>CPU Threshold (%)</span>
+                <input id="alertCpuThreshold" type="number" min="1" max="100">
+            </label>
+
+            <label>
+                <span>Memory Threshold (%)</span>
+                <input id="alertMemoryThreshold" type="number" min="1" max="100">
+            </label>
+
+            <label>
+                <span>Bandwidth Threshold (%)</span>
+                <input id="alertBandwidthThreshold" type="number" min="1" max="100">
+            </label>
+            <label>
+                <span>Interface Error Threshold</span>
+                <input id="alertInterfaceErrorThreshold" type="number" min="1">
+            </label>
+
+            <label class="alert-policy-toggle">
+                <input id="alertCriticalInterfacesEnabled" type="checkbox">
+                <span>
+                    Critical Interface Alerts
+                </span>
+            </label>
+
+            <button id="saveAlertPolicyButton" type="button" class="btn btn-primary">
+                Save Policy
+            </button>
+
+        </div>
+
+        <div id="alertPolicyMessage" class="alert-policy-message">
+        </div>
+
+    </section>
+
+
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Interface Alert Policy</h2>
+
+                <p>
+                    Configure alert severity
+                    for physical interfaces
+                </p>
+            </div>
+        </div>
+
+
+        <div class="settings-device-selector">
+
+            <label for="settingsDeviceSelect">
+                Device
+            </label>
+
+            <select id="settingsDeviceSelect">
+
+                <option value="">
+                    Select device
+                </option>
+
+            </select>
+
+
+            <button id="loadSettingsInterfacesButton" type="button" class="btn btn-secondary">
+                Load Interfaces
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <section id="interfacePolicyPanel" class="content-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>Physical Interfaces</h2>
+
+                <p id="selectedSettingsDevice">
+                    Select a device to configure
+                    interface alerts
+                </p>
+
+            </div>
+
+
+            <button id="saveInterfacePolicyButton" type="button" class="btn btn-primary" disabled>
+                Save Policy
+            </button>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table device-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Interface</th>
+                        <th>Status</th>
+                        <th>Alert Severity</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="interfacePolicyTable">
+
+                    <tr>
+
+                        <td colspan="3" style="
+                                text-align: center;
+                                padding: 28px;
+                                opacity: 0.7;
+                            ">
+                            No device selected.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div id="interfacePolicyMessage" class="alert-policy-message">
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- AUTOMATION SETTINGS -->
+
+<section id="tab-automation" class="device-tab-content">
+
+    <section class="content-panel">
+
+        <div class="panel-header">
+            <div>
+
+                <h2>Automation Settings</h2>
+
+                <p>
+                    Configure deployment and
+                    automation behaviour
+                </p>
+
+            </div>
+        </div>
+
+        <p class="settings-placeholder">
+            Automation settings will be configured here.
+        </p>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="/static/js/settings.js?v=6"></script>
+
+{% endblock %}

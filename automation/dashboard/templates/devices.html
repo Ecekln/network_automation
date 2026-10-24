@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}
+Devices
+{% endblock %}
+
+{% block page_title %}
+Devices
+{% endblock %}
+
+{% block page_subtitle %}
+Monitored network devices
+{% endblock %}
+
+{% block content %}
+
+<section class="device-stats-grid">
+
+    <div class="device-stat-card">
+        <span class="device-stat-label">
+            Total Devices
+        </span>
+
+        <strong id="statTotalDevices">
+            -
+        </strong>
+    </div>
+
+    <div class="device-stat-card">
+        <span class="device-stat-label">
+            Reachable
+        </span>
+
+        <strong id="statReachable" class="text-success-custom">
+            -
+        </strong>
+    </div>
+
+    <div class="device-stat-card">
+        <span class="device-stat-label">
+            Unreachable
+        </span>
+
+        <strong id="statUnreachable" class="text-danger-custom">
+            -
+        </strong>
+    </div>
+
+    <div class="device-stat-card">
+        <span class="device-stat-label">
+            Vendors
+        </span>
+
+        <strong id="statVendors">
+            -
+        </strong>
+    </div>
+
+</section>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Device Inventory</h2>
+            <p>Current monitoring status of all devices</p>
+        </div>
+
+        <div class="device-toolbar">
+            <input id="deviceSearch" class="device-search" type="text" placeholder="⌕  Search hostname or IP...">
+
+            <select id="vendorFilter" class="device-filter">
+                <option value="">All Vendors</option>
+                <option value="cisco">Cisco</option>
+                <option value="huawei">Huawei</option>
+                <option value="fortigate">FortiGate</option>
+            </select>
+
+            <select id="statusFilter" class="device-filter">
+                <option value="">All Status</option>
+                <option value="REACHABLE">Reachable</option>
+                <option value="UNREACHABLE">Unreachable</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Hostname</th>
+                    <th>Vendor</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>CPU</th>
+                    <th>Memory</th>
+                    <th>Interfaces</th>
+                    <th>Last Seen</th>
+                </tr>
+            </thead>
+
+            <tbody id="devicesPageTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/devices.js"></script>
+{% endblock %}

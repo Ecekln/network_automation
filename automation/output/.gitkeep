@@ -1,0 +1,20 @@
+# Network Automation Module
+
+Bu modül, ağ cihazlarının konfigürasyonlarını otomatik oluşturmak ve SSH üzerinden cihazlara göndermek için geliştirilmektedir.
+
+## Kullanılan Teknolojiler
+
+- Python
+- Netmiko
+- Jinja2
+- Pandas
+- OpenPyXL
+- Docker
+
+## Planlanan Özellikler
+
+- Excel ve JSON üzerinden cihaz bilgisi okuma
+- Cisco ve Huawei için konfigürasyon şablonları
+- Otomatik konfigürasyon üretme
+- SSH üzerinden ağ cihazlarına bağlanma
+- İşlem sonuçlarını loglama

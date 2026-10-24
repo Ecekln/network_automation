@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}
+Network Overview
+{% endblock %}
+
+{% block page_title %}
+Network Overview
+{% endblock %}
+
+{% block page_subtitle %}
+Real-time infrastructure status
+{% endblock %}
+
+{% block content %}
+
+
+<section class="overview-status-strip">
+
+    <div class="overview-status-item">
+        <span class="overview-status-label">
+            Total Devices
+        </span>
+
+        <strong id="totalDevices" class="overview-status-value">
+            -
+        </strong>
+    </div>
+
+
+    <div class="overview-status-item">
+        <span class="overview-status-label">
+            Reachable
+        </span>
+
+        <strong id="reachableDevices" class="overview-status-value status-value-success">
+            -
+        </strong>
+    </div>
+
+
+    <div class="overview-status-item">
+        <span class="overview-status-label">
+            Unreachable
+        </span>
+
+        <strong id="unreachableDevices" class="overview-status-value status-value-danger">
+            -
+        </strong>
+    </div>
+
+
+    <div class="overview-status-item">
+        <span class="overview-status-label">
+            Active Alerts
+        </span>
+
+        <strong id="activeAlerts" class="overview-status-value status-value-warning">
+            -
+        </strong>
+    </div>
+
+</section>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Devices</h2>
+            <p>Latest monitoring state</p>
+        </div>
+
+        <div id="lastUpdate" class="last-update">
+            Last update: -
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Device</th>
+                    <th>Vendor</th>
+                    <th>IP</th>
+                    <th>Status</th>
+                    <th>CPU</th>
+                    <th>Memory</th>
+                    <th>Interfaces</th>
+                </tr>
+            </thead>
+
+            <tbody id="deviceTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <div>
+            <h2>Monitoring Policy</h2>
+            <p>Current polling intervals</p>
+        </div>
+    </div>
+
+    <div id="policyGrid" class="policy-grid">
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

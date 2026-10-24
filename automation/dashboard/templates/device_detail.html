@@ -1,0 +1,561 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ hostname }}
+{% endblock %}
+
+{% block page_title %}
+{{ hostname }}
+{% endblock %}
+
+{% block page_subtitle %}
+Device Detail
+{% endblock %}
+
+
+{% block content %}
+
+<nav class="device-tabs">
+
+    <button class="device-tab active" data-tab="overview" type="button">
+        Overview
+    </button>
+
+    <button class="device-tab" data-tab="latest" type="button">
+        Latest Data
+    </button>
+
+    <button class="device-tab" data-tab="interfaces" type="button">
+        Interfaces
+    </button>
+
+    <button class="device-tab" data-tab="graphs" type="button">
+        Graphs
+    </button>
+
+    <button class="device-tab" data-tab="problems" type="button">
+        Problems
+    </button>
+
+    <button class="device-tab" data-tab="inventory" type="button">
+        Inventory
+    </button>
+
+    <button class="device-tab" data-tab="actions" type="button">
+        Actions
+    </button>
+
+</nav>
+
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="device-tab-content active">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>{{ hostname }}</h2>
+
+                <p>
+                    Device Overview
+                </p>
+            </div>
+
+        </div>
+
+        <div class="summary-grid">
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Vendor
+                </span>
+
+                <strong id="vendor">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    IP Address
+                </span>
+
+                <strong id="ip">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    CPU
+                </span>
+
+                <strong id="cpu">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Memory
+                </span>
+
+                <strong id="memory">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Interfaces
+                </span>
+
+                <strong id="interfaces">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Status
+                </span>
+
+                <strong id="status">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Uptime
+                </span>
+
+                <strong id="uptime">
+                    -
+                </strong>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">
+                    Last Poll
+                </span>
+
+                <strong id="lastPoll">
+                    -
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LATEST DATA -->
+<div id="tab-latest" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Latest Data</h2>
+
+                <p>
+                    Latest collected monitoring values
+                </p>
+            </div>
+        </div>
+
+        <div class="latest-data-grid">
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    CPU Usage
+                </span>
+
+                <strong id="latestCpu">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Memory Usage
+                </span>
+
+                <strong id="latestMemory">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Uptime
+                </span>
+
+                <strong id="latestUptime">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Reachability
+                </span>
+
+                <strong id="latestStatus">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Interfaces Up
+                </span>
+
+                <strong id="latestInterfacesUp">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Interfaces Down
+                </span>
+
+                <strong id="latestInterfacesDown">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Total Interfaces
+                </span>
+
+                <strong id="latestInterfacesTotal">
+                    -
+                </strong>
+            </div>
+
+            <div class="latest-data-item">
+                <span class="latest-data-label">
+                    Last Poll
+                </span>
+
+                <strong id="latestLastPoll">
+                    -
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- INTERFACES -->
+<div id="tab-interfaces" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Interfaces</h2>
+
+                <p>
+                    Interface status, traffic and error information
+                </p>
+            </div>
+
+            <div class="device-toolbar">
+
+                <input id="interfaceSearch" class="device-search" type="text" placeholder="Search interface...">
+
+                <select id="interfaceStatusFilter" class="device-filter">
+                    <option value="">
+                        All Status
+                    </option>
+
+                    <option value="UP">
+                        Up
+                    </option>
+
+                    <option value="DOWN">
+                        Down
+                    </option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="interface-summary-strip">
+
+            <div>
+                <span>Total</span>
+
+                <strong id="interfaceTotal">
+                    -
+                </strong>
+            </div>
+
+            <div>
+                <span>Up</span>
+
+                <strong id="interfaceUp" class="text-success-custom">
+                    -
+                </strong>
+            </div>
+
+            <div>
+                <span>Down</span>
+
+                <strong id="interfaceDown" class="text-danger-custom">
+                    -
+                </strong>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table device-table">
+
+                <thead>
+                    <tr>
+                        <th>Interface</th>
+                        <th>Status</th>
+                        <th>Capacity</th>
+                        <th>IN</th>
+                        <th>OUT</th>
+                        <th>Utilization</th>
+                        <th>Errors</th>
+                    </tr>
+                </thead>
+
+                <tbody id="interfaceTableBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- GRAPHS -->
+<div id="tab-graphs" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Graphs</h2>
+
+                <p>
+                    Historical performance data
+                </p>
+            </div>
+
+            <div class="graph-range-selector">
+
+                <button type="button" class="graph-range-button" data-hours="1">
+                    1h
+                </button>
+
+                <button type="button" class="graph-range-button active" data-hours="6">
+                    6h
+                </button>
+
+                <button type="button" class="graph-range-button" data-hours="24">
+                    24h
+                </button>
+
+                <button type="button" class="graph-range-button" data-hours="168">
+                    7d
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="graph-grid">
+
+            <div class="graph-card">
+                <div class="graph-card-header">
+                    <div>
+                        <h3>CPU Usage</h3>
+                        <p>Historical CPU utilization</p>
+                    </div>
+
+                    <strong id="graphCpuCurrent">
+                        -
+                    </strong>
+                </div>
+
+                <div class="graph-canvas-wrapper">
+                    <canvas id="cpuChart"></canvas>
+                </div>
+            </div>
+
+
+            <div class="graph-card">
+                <div class="graph-card-header">
+                    <div>
+                        <h3>Memory Usage</h3>
+                        <p>Historical memory utilization</p>
+                    </div>
+
+                    <strong id="graphMemoryCurrent">
+                        -
+                    </strong>
+                </div>
+
+                <div class="graph-canvas-wrapper">
+                    <canvas id="memoryChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- PROBLEMS -->
+<div id="tab-problems" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Problems</h2>
+
+                <p>
+                    Active problems and monitoring events
+                </p>
+            </div>
+        </div>
+
+        <div>
+            Problems will appear here.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- INVENTORY -->
+<div id="tab-inventory" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Device Inventory</h2>
+
+                <p>
+                    Hardware and software information
+                </p>
+            </div>
+        </div>
+
+        <div class="inventory-grid">
+
+            <div>
+                <span>Hostname</span>
+                <strong id="inventoryHostname">-</strong>
+            </div>
+
+            <div>
+                <span>Vendor</span>
+                <strong id="inventoryVendor">-</strong>
+            </div>
+
+            <div>
+                <span>Model</span>
+                <strong id="inventoryModel">-</strong>
+            </div>
+
+            <div>
+                <span>OS Version</span>
+                <strong id="inventoryOs">-</strong>
+            </div>
+
+            <div>
+                <span>Serial Number</span>
+                <strong id="inventorySerial">-</strong>
+            </div>
+
+            <div>
+                <span>IP Address</span>
+                <strong id="inventoryIp">-</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACTIONS -->
+<div id="tab-actions" class="device-tab-content">
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Actions</h2>
+
+                <p>
+                    Device operations and automation
+                </p>
+            </div>
+        </div>
+
+        <div class="action-grid">
+
+            <button type="button">
+                Poll Now
+            </button>
+
+            <button type="button">
+                Backup Configuration
+            </button>
+
+            <button type="button">
+                Deploy Configuration
+            </button>
+
+            <button type="button">
+                Deployment History
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+</script>
+
+<script src="/static/js/device_detail.js?v=4"></script>
+
+{% endblock %}

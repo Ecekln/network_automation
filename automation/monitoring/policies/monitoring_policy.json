@@ -1,0 +1,36 @@
+{
+  "enabled": true,
+  "scheduler_check_interval_seconds": 5,
+
+  "collectors": {
+    "reachability": {
+      "enabled": true,
+      "interval_seconds": 60
+    },
+
+    "interface_status": {
+      "enabled": true,
+      "interval_seconds": 60
+    },
+
+    "cpu": {
+      "enabled": true,
+      "interval_seconds": 300
+    },
+
+    "memory": {
+      "enabled": true,
+      "interval_seconds": 300
+    },
+
+    "bandwidth": {
+      "enabled": true,
+      "interval_seconds": 120
+    },
+
+    "interface_errors": {
+      "enabled": true,
+      "interval_seconds": 300
+    }
+  }
+}

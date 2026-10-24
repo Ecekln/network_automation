@@ -1,0 +1,370 @@
+{% extends "base.html" %}
+
+{% block title %}
+Automation
+{% endblock %}
+
+{% block page_title %}
+Automation
+{% endblock %}
+
+{% block page_subtitle %}
+Network configuration deployment and automation
+{% endblock %}
+
+
+{% block content %}
+
+<section class="automation-status-strip">
+
+    <div class="automation-status-item">
+        <span>Last Device</span>
+        <strong id="automationDevice">-</strong>
+    </div>
+
+    <div class="automation-status-item">
+        <span>Operation</span>
+        <strong id="automationLastOperation">-</strong>
+    </div>
+
+    <div class="automation-status-item">
+        <span>Deployment</span>
+        <strong id="automationDeployment">-</strong>
+    </div>
+
+    <div class="automation-status-item">
+        <span>Verification</span>
+        <strong id="automationVerification">-</strong>
+    </div>
+
+    <div class="automation-status-item">
+        <span>Backup</span>
+        <strong id="automationBackup">-</strong>
+    </div>
+
+    <div class="automation-status-item">
+        <span>Rollback</span>
+        <strong id="automationRollback">-</strong>
+    </div>
+
+</section>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <div>
+            <h2>Automation Control</h2>
+
+            <p>
+                Device configuration preview and deployment actions
+            </p>
+        </div>
+    </div>
+
+    <div class="automation-target-row">
+
+        <div class="automation-target-field">
+
+            <label for="automationTargetType">
+                Select By
+            </label>
+
+            <select id="automationTargetType" class="device-filter">
+                <option value="device">
+                    Device
+                </option>
+
+                <option value="vendor">
+                    Vendor
+                </option>
+
+                <option value="ip">
+                    IP Address
+                </option>
+
+                <option value="all">
+                    All Devices
+                </option>
+            </select>
+
+        </div>
+
+
+        <div class="automation-target-field">
+
+            <label for="automationTargetSelect">
+                Target
+            </label>
+
+            <!-- Device / Vendor için -->
+            <select id="automationTargetSelect" class="device-filter">
+                <option value="">
+                    Select Target
+                </option>
+            </select>
+
+
+            <!-- IP Address için -->
+            <div id="automationIpSearch" class="automation-ip-search" style="display: none;">
+                <input id="automationTargetInput" class="device-filter" type="text" placeholder="Örn: 192.168.88.2"
+                    autocomplete="off">
+
+                <div id="automationIpSuggestions" class="automation-ip-suggestions">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="automation-target-field">
+
+            <label for="automationOperation">
+                Operation
+            </label>
+
+            <select id="automationOperation" class="device-filter">
+                <option value="">
+                    Select Operation
+                </option>
+
+                <option value="create_vlan">
+                    Create VLAN
+                </option>
+
+                <option value="change_hostname">
+                    Change Hostname
+                </option>
+
+                <option value="enable_ssh">
+                    Enable SSH
+                </option>
+
+                <option value="configure_snmp">
+                    Configure SNMP
+                </option>
+
+                <option value="configure_syslog">
+                    Configure Syslog
+                </option>
+            </select>
+
+        </div>
+
+        <button id="automationDryRunButton" type="button" class="automation-action-button dry-run">
+            <span class="automation-action-icon">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="8,5 19,12 8,19"></polygon>
+                </svg>
+            </span>
+            <span>Dry Run</span>
+        </button>
+
+        <button id="automationBackupButton" type="button" class="automation-action-button backup">
+            <span class="automation-action-icon">
+                <svg viewBox="0 0 24 24">
+                    <ellipse cx="12" cy="5" rx="7" ry="3"></ellipse>
+                    <path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"></path>
+                    <path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path>
+                </svg>
+            </span>
+            <span>Backup</span>
+        </button>
+
+        <button id="automationDeployButton" type="button" class="automation-action-button deploy">
+            <span class="automation-action-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M14.5 4.5c2.8-1.2 4.8-.8 5-.6.2.2.6 2.2-.6 5l-5.4 5.4-3.8-3.8z"></path>
+                    <path d="M9.7 10.5 6 11.2 3.8 13.4l4.5.8"></path>
+                    <path d="m13.5 14.3-.7 3.7-2.2 2.2-.8-4.5"></path>
+                    <circle cx="15.8" cy="8.2" r="1.4"></circle>
+                    <path d="M7.3 16.7c-1.5.3-2.7 1.5-3 3 1.5-.3 2.7-1.5 3-3z"></path>
+                </svg>
+            </span>
+            <span>Deploy</span>
+        </button>
+
+    </div>
+
+    <div id="automationOperationFields" style="
+        display: none;
+        width: 100%;
+        margin-top: 12px;
+    ">
+
+        <!-- VLAN -->
+        <div id="automationVlanFields" style="display: none;">
+            <input id="automationVlanId" class="device-filter" type="number" min="1" max="4094" placeholder="VLAN ID">
+
+            <input id="automationVlanName" class="device-filter" type="text" maxlength="64" placeholder="VLAN Name">
+        </div>
+
+
+        <!-- Hostname -->
+        <div id="automationHostnameFields" style="display: none;">
+            <input id="automationNewHostname" class="device-filter" type="text" maxlength="64"
+                placeholder="New Hostname">
+        </div>
+
+
+        <!-- Cisco SSH -->
+        <div id="automationSshFields" style="display: none;">
+            <input id="automationDomainName" class="device-filter" type="text" maxlength="64" placeholder="Domain Name">
+        </div>
+
+
+        <!-- SNMP -->
+        <div id="automationSnmpFields" style="display: none;">
+            <input id="automationSnmpCommunity" class="device-filter" type="password" maxlength="64"
+                placeholder="SNMP Community" autocomplete="new-password">
+        </div>
+
+
+        <!-- Syslog -->
+        <div id="automationSyslogFields" style="display: none;">
+            <input id="automationSyslogServer" class="device-filter" type="text" placeholder="Syslog Server IP">
+        </div>
+
+
+        <!-- FortiGate VLAN -->
+        <!-- FortiGate Parent Interface -->
+        <div id="automationFortigateInterfaceFields" style="display: none;">
+            <input id="automationParentInterface" class="device-filter" type="text" maxlength="64"
+                placeholder="Parent Interface">
+        </div>
+
+        <!-- FortiGate VLAN Extra -->
+        <div id="automationFortigateVlanFields" style="display: none;">
+            <input id="automationVdom" class="device-filter" type="text" maxlength="64" placeholder="VDOM">
+        </div>
+
+    </div>
+
+    <div id="automationActionMessage" style="margin-top: 16px;">
+    </div>
+
+    <div id="automationPreview" class="automation-preview-section">
+
+        <div class="automation-preview-header">
+            Preview / Result
+        </div>
+
+        <pre id="automationPreviewContent" class="automation-preview-console">Select a device and run Dry Run.</pre>
+
+    </div>
+
+</section>
+
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>
+                Deployment History
+            </h2>
+
+            <p>
+                Recent network automation operations
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Device</th>
+                    <th>Vendor</th>
+                    <th>Operation</th>
+                    <th>Status</th>
+                    <th>Message</th>
+                </tr>
+            </thead>
+
+            <tbody id="automationHistoryTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<div id="deployConfirmModal" class="deploy-confirm-overlay">
+
+    <div class="deploy-confirm-modal">
+
+        <button id="deployConfirmClose" type="button" class="deploy-confirm-close" aria-label="Close">
+            ×
+        </button>
+
+        <div class="deploy-confirm-icon">
+            ⚠
+        </div>
+
+        <h2>
+            Cihaz Konfigürasyonu Gönderilecek
+        </h2>
+
+        <div class="deploy-confirm-divider">
+            <span></span>
+        </div>
+
+        <p class="deploy-confirm-description">
+            Bu işlem, seçili cihaza konfigürasyon gönderecek.
+        </p>
+
+        <div class="deploy-warning-box">
+
+            <div class="deploy-warning-icon">
+                i
+            </div>
+
+            <div>
+                <strong>
+                    Dikkat
+                </strong>
+
+                <p>
+                    İşlem sırasında bağlantı kesilirse cihazda
+                    istenmeyen değişiklikler oluşabilir.
+                </p>
+            </div>
+
+        </div>
+
+        <p class="deploy-confirm-question">
+            Devam etmek istiyor musunuz?
+        </p>
+
+        <div class="deploy-confirm-actions">
+
+            <button id="deployConfirmCancel" type="button" class="deploy-confirm-cancel">
+                <span>×</span>
+                İptal
+            </button>
+
+            <button id="deployConfirmAccept" type="button" class="deploy-confirm-accept">
+                <span>➤</span>
+                Evet, Gönder
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="/static/js/automation.js?v=2">
+</script>
+
+{% endblock %}

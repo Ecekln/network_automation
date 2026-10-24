@@ -1,0 +1,5 @@
+netmiko
+jinja2
+pandas
+openpyxl
+python-dotenv

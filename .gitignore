@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+automation/output/*
+!automation/output/.gitkeep
+# Yerel veriler ve uretilen dosyalar
+.pytest_cache/
+.env.*
+!.env.example
+/automation/devices/*.xlsx
+/automation/logs/
+/automation/devops/output/
+/automation/monitoring/output/

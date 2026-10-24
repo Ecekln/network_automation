@@ -1,0 +1,16 @@
+[Unit]
+Description=Network Automation Monitoring Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/network_automation
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/root/network_automation/.venv/bin/python -m automation.monitoring.monitoring_service --interval-seconds 60
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

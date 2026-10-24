@@ -1,0 +1,20 @@
+{% if apply_hostname == "TRUE" and new_hostname %}
+sysname {{ new_hostname }}
+{% endif %}
+{% if vlan_id %}
+vlan batch {{ vlan_id }}
+{% endif %}
+
+{% if ssh_enable == "TRUE" %}
+stelnet server enable
+{% endif %}
+
+{% if snmp_enable == "TRUE" and snmp_community %}
+snmp-agent
+snmp-agent community read {{ snmp_community }}
+{% endif %}
+
+{% if syslog_enable == "TRUE" and syslog_server %}
+info-center enable
+info-center loghost {{ syslog_server }}
+{% endif %}

@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}
+Monitoring
+{% endblock %}
+
+{% block page_title %}
+Monitoring
+{% endblock %}
+
+{% block page_subtitle %}
+Network monitoring status and polling activity
+{% endblock %}
+
+
+{% block content %}
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <div>
+            <h2>Monitoring Control</h2>
+            <p>
+                Start or stop SNMP polling and select
+                the polling interval.
+            </p>
+        </div>
+    </div>
+
+    <div style="
+            display: flex;
+            gap: 16px;
+            align-items: end;
+            flex-wrap: wrap;
+        ">
+
+        <div>
+            <label for="monitoringIntervalSelect">
+                Polling Interval
+            </label>
+
+            <select id="monitoringIntervalSelect" class="form-select">
+
+                <option value="30">
+                    30 Seconds
+                </option>
+
+                <option value="60">
+                    1 Minute
+                </option>
+
+                <option value="300">
+                    5 Minutes
+                </option>
+
+                <option value="600">
+                    10 Minutes
+                </option>
+
+                <option value="900">
+                    15 Minutes
+                </option>
+
+                <option value="1800">
+                    30 Minutes
+                </option>
+            </select>
+        </div>
+
+
+        <button id="startMonitoringButton" type="button" class="btn btn-primary">
+            Start Monitoring
+        </button>
+
+
+        <button id="stopMonitoringButton" type="button" class="btn btn-secondary">
+            Stop Monitoring
+        </button>
+
+    </div>
+
+
+    <div style="
+            display: flex;
+            gap: 28px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        ">
+
+        <div>
+            <span>Service Status</span>
+            <strong id="monitoringServiceStatus">
+                -
+            </strong>
+        </div>
+
+        <div>
+            <span>Selected Interval</span>
+            <strong id="monitoringServiceInterval">
+                -
+            </strong>
+        </div>
+
+        <div>
+            <span>Last Poll</span>
+            <strong id="monitoringServiceLastPoll">
+                -
+            </strong>
+        </div>
+
+        <div>
+            <span>Next Poll</span>
+            <strong id="monitoringServiceNextPoll">
+                -
+            </strong>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="monitoring-status-strip">
+
+    <div class="monitoring-status-item">
+        <span>Total Devices</span>
+        <strong id="monitoringTotalDevices">-</strong>
+    </div>
+
+    <div class="monitoring-status-item">
+        <span>Reachable</span>
+        <strong id="monitoringReachable">-</strong>
+    </div>
+
+    <div class="monitoring-status-item">
+        <span>Unreachable</span>
+        <strong id="monitoringUnreachable">-</strong>
+    </div>
+
+    <div class="monitoring-status-item">
+        <span>Active Alerts</span>
+        <strong id="monitoringActiveAlerts">-</strong>
+    </div>
+
+    <div class="monitoring-status-item">
+        <span>Last Poll</span>
+        <strong id="monitoringLastRun">-</strong>
+    </div>
+
+</section>
+
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>
+                Monitored Devices
+            </h2>
+
+            <p>
+                Latest SNMP monitoring state
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Hostname</th>
+                    <th>Vendor</th>
+                    <th>IP Address</th>
+                    <th>Status</th>
+                    <th>CPU</th>
+                    <th>Memory</th>
+                    <th>Interfaces</th>
+                    <th>Last Poll</th>
+                </tr>
+            </thead>
+
+            <tbody id="monitoringDeviceTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>
+                Monitoring Policy
+            </h2>
+
+            <p>
+                Current polling configuration
+            </p>
+        </div>
+
+    </div>
+
+    <div id="monitoringPolicy" class="latest-data-grid">
+    </div>
+
+</section>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>
+                Recent Monitoring Runs
+            </h2>
+
+            <p>
+                Recent scheduler execution history
+            </p>
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Finished At</th>
+                    <th>Status</th>
+                    <th>Profile</th>
+                    <th>Devices</th>
+                    <th>Reachable</th>
+                    <th>Unreachable</th>
+                    <th>Alerts</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+
+            <tbody id="monitoringRunsTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="/static/js/monitoring.js?v=6"></script>
+
+{% endblock %}

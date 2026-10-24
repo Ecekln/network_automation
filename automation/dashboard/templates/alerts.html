@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}
+Alerts
+{% endblock %}
+
+{% block page_title %}
+Alerts
+{% endblock %}
+
+{% block page_subtitle %}
+Active monitoring alerts and alert history
+{% endblock %}
+
+
+{% block content %}
+
+<section class="alerts-overview-grid">
+
+    <div class="content-panel alerts-overview-card alerts-summary-card">
+
+        <div class="panel-header">
+            <div>
+                <h2>Alert Summary</h2>
+                <p>Current alert distribution</p>
+            </div>
+        </div>
+
+        <div class="alerts-summary-content">
+
+            <div class="alerts-donut-wrap">
+
+                <div id="alertsDonut" class="alerts-donut">
+                    <div class="alerts-donut-center">
+                        <strong id="alertsTotal">0</strong>
+                        <span>Active</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="alerts-summary-values">
+
+                <div>
+                    <span>Critical</span>
+                    <strong id="alertsCritical">0</strong>
+                </div>
+
+                <div>
+                    <span>Warning</span>
+                    <strong id="alertsWarning">0</strong>
+                </div>
+
+                <div>
+                    <span>Resolved</span>
+                    <strong id="alertsResolved">0</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Alerts by Severity</h2>
+                <p>Current and resolved alerts</p>
+            </div>
+        </div>
+
+        <div id="alertsSeverityChart" class="alerts-bar-chart">
+        </div>
+
+    </div>
+
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Alerts by Type</h2>
+                <p>Alert categories</p>
+            </div>
+        </div>
+
+        <div id="alertsTypeChart" class="alerts-type-chart">
+        </div>
+
+    </div>
+
+
+    <div class="content-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Top Devices with Alerts</h2>
+                <p>Devices generating most events</p>
+            </div>
+        </div>
+
+        <div id="alertsTopDevices" class="alerts-top-devices">
+        </div>
+
+    </div>
+
+
+</section>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <div>
+            <h2>Active Alerts</h2>
+            <p>
+                Current unresolved monitoring problems
+            </p>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Severity</th>
+                    <th>Device</th>
+                    <th>IP Address</th>
+                    <th>Interface</th>
+                    <th>Type</th>
+                    <th>Problem</th>
+                    <th>Value</th>
+                    <th>Threshold</th>
+                    <th>Opened</th>
+                    <th>Updated</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+
+            <tbody id="activeAlertsTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+<section class="content-panel">
+
+    <div class="panel-header">
+
+        <div>
+            <h2>Alert History</h2>
+            <p>
+                Opened and resolved monitoring events
+            </p>
+        </div>
+
+        <div class="alert-history-filters">
+
+            <select id="alertTimeFilter">
+                <option value="24h">Last 24 hours</option>
+                <option value="7d">Last 7 days</option>
+                <option value="all">All time</option>
+            </select>
+
+            <select id="alertSeverityFilter">
+                <option value="ALL">All Severities</option>
+                <option value="CRITICAL">Critical</option>
+                <option value="WARNING">Warning</option>
+            </select>
+
+            <select id="alertStatusFilter">
+                <option value="ALL">All Statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="RESOLVED">Resolved</option>
+                <option value="EVENT">Event</option>
+            </select>
+
+            <button id="alertFilterReset" type="button" class="alert-filter-reset">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table device-table">
+
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Severity</th>
+                    <th>Device</th>
+                    <th>Interface</th>
+                    <th>Event / Problem</th>
+                    <th>Current Value</th>
+                    <th>Previous / Threshold</th>
+                    <th>Event Time</th>
+                    <th>Resolved</th>
+                    <th>Count</th>
+                </tr>
+            </thead>
+
+            <tbody id="alertHistoryTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script src="/static/js/alerts.js?v=9"></script>
+
+{% endblock %}

@@ -1,0 +1,7 @@
+{
+  "cpu_threshold": 75,
+  "memory_threshold": 85,
+  "bandwidth_threshold": 80,
+  "interface_error_threshold": 2,
+  "critical_interface_alerts_enabled": true
+}

@@ -1,0 +1,56 @@
+{% if apply_hostname == "TRUE" and new_hostname %}
+config system global
+    set hostname "{{ new_hostname }}"
+end
+{% endif %}
+
+{% if ssh_enable == "TRUE" and ssh_interface and ssh_allowaccess %}
+config system interface
+edit "{{ ssh_interface }}"
+set allowaccess {{ ssh_allowaccess }}
+next
+end
+{% endif %}
+
+{% if vlan_id %}
+config system interface
+    edit "vlan{{ vlan_id }}"
+        set vdom "{{ vdom }}"
+        {% if vlan_name %}
+        set alias "{{ vlan_name }}"
+        {% endif %}
+        set vlanid {{ vlan_id }}
+        set interface "{{ parent_interface }}"
+    next
+end
+{% endif %}
+
+{% if snmp_enable == "TRUE" and snmp_global_enable == "TRUE" %}
+config system snmp sysinfo
+    set status enable
+end
+{% endif %}
+
+{% if snmp_enable == "TRUE" and snmp_community and snmp_id %}
+config system snmp community
+    edit {{ snmp_id }}
+        set name "{{ snmp_community }}"
+        set status enable
+    next
+end
+{% endif %}
+
+{% if snmp_enable == "TRUE" and snmp_interface %}
+config system interface
+    edit "{{ snmp_interface }}"
+        append allowaccess snmp
+    next
+end
+{% endif %}
+
+{% if syslog_enable == "TRUE" and syslog_server %}
+config log syslogd setting
+    set status enable
+    set server "{{ syslog_server }}"
+end
+{% endif %}
